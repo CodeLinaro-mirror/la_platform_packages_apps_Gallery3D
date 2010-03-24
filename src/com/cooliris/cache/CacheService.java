@@ -143,8 +143,20 @@ public final class CacheService extends IntentService {
     private static boolean QUEUE_DIRTY_ALL;
     private static boolean QUEUE_DIRTY_SENSE;
 
+    private static boolean mCacheServiceStopped = false;
+
     public interface Observer {
         void onChange(long[] bucketIds);
+    }
+
+    public static final void setCacheServiceStopped(boolean value)
+    {
+        mCacheServiceStopped = value;
+    }
+
+    public static final boolean isCacheServiceStopped()
+    {
+        return mCacheServiceStopped;
     }
 
     public static final String getCachePath(final String subFolderName) {

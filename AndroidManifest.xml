@@ -139,6 +139,14 @@
                 <action android:name="android.intent.action.MEDIA_EJECT" />
                 <data android:scheme="file" />
             </intent-filter>
+            <intent-filter>
+                <action
+                    android:name="android.intent.action.REQUEST_CACHESERVICE_START" />
+            </intent-filter>
+            <intent-filter>
+                <action
+                    android:name="android.intent.action.REQUEST_CACHESERVICE_STOP" />
+            </intent-filter>
         </receiver>
 
         <receiver android:name="PhotoAppWidgetProvider" android:label="@string/gadget_title">
