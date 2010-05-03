@@ -38,7 +38,7 @@ public final class Gallery extends Activity {
     private GridLayer mGridLayer;
     private final Handler mHandler = new Handler();
     private ReverseGeocoder mReverseGeocoder;
-    private boolean mPause;
+    private boolean mPause = false;
     private MediaScannerConnection mConnection;
     private WakeLock mWakeLock;
     private HashMap<String, Boolean> mAccountsEnabled = new HashMap<String, Boolean>();
@@ -208,7 +208,7 @@ public final class Gallery extends Activity {
             mWakeLock.acquire();
             return;
         }
-        if (ImageManager.hasStorage()) {
+        if (mPause && ImageManager.hasStorage()) {
             CacheService.computeDirtySets(this);
             CacheService.startCache(this, false);
         }
