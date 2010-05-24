@@ -123,27 +123,6 @@ public class UriTexture extends Texture {
                 e.printStackTrace();
             }
 
-            options.inJustDecodeBounds = true;
-            BufferedInputStream bufferedInput = new BufferedInputStream(new FileInputStream(filePath),
-                                                                         16384);
-            bufferedInput.mark(Integer.MAX_VALUE);
-            bitmap = BitmapFactory.decodeStream(bufferedInput, null, options);
-            int width = options.outWidth;
-            int height = options.outHeight;
-            float maxResX = maxResolutionY;
-            if (width > height) {
-                maxResX = maxResolutionX;
-            }
-            float maxResY = (maxResX == maxResolutionX) ? maxResolutionY : maxResolutionX;
-            int ratioX = (int) Math.ceil((float) width / maxResX);
-            int ratioY = (int) Math.ceil((float) height / maxResY);
-            int ratio = Math.max(ratioX, ratioY);
-            ratio = Shared.nextPowerOf2(ratio);
-            sampleSize = ratio;
-            options.inDither = false;
-            options.inJustDecodeBounds = false;
-            options.inSampleSize = ratio;
-
             /*
              * Extract thumbnail from EXIF header
              */
@@ -156,8 +135,29 @@ public class UriTexture extends Texture {
             }
 
             if(thumbnail != null) {
-                bitmap  = BitmapFactory.decodeByteArray(thumbnail,0,thumbnail.length, options);
+                bitmap  = BitmapFactory.decodeByteArray(thumbnail,0,thumbnail.length, null);
             } else {
+                options.inJustDecodeBounds = true;
+                BufferedInputStream bufferedInput = new BufferedInputStream(new FileInputStream(filePath),
+                                                                         16384);
+                bufferedInput.mark(Integer.MAX_VALUE);
+                bitmap = BitmapFactory.decodeStream(bufferedInput, null, options);
+                int width = options.outWidth;
+                int height = options.outHeight;
+                float maxResX = maxResolutionY;
+                if (width > height) {
+                    maxResX = maxResolutionX;
+                }
+                float maxResY = (maxResX == maxResolutionX) ? maxResolutionY : maxResolutionX;
+                int ratioX = (int) Math.ceil((float) width / maxResX);
+                int ratioY = (int) Math.ceil((float) height / maxResY);
+                int ratio = Math.max(ratioX, ratioY);
+                ratio = Shared.nextPowerOf2(ratio);
+                sampleSize = ratio;
+                options.inDither = false;
+                options.inJustDecodeBounds = false;
+                options.inSampleSize = ratio;
+
                 Thread timeoutThread = new Thread("BitmapTimeoutThread") {
                     public void run() {
                         try {
