@@ -65,14 +65,6 @@ public class BootReceiver extends BroadcastReceiver {
             CacheService.sAlbumCache.close();
             CacheService.sMetaAlbumCache.close();
             CacheService.sSkipThumbnailIds.flush();
-        } else if (action.equals(Intent.ACTION_REQUEST_CACHESERVICE_STOP)) {
-            CacheService.startCache(context, false);
-            CacheService.setCacheServiceStopped(true);
-        } else if (action.equals(Intent.ACTION_REQUEST_CACHESERVICE_START)) {
-            if (CacheService.isCacheServiceStopped()) {
-                CacheService.startCache(context, true);
-                CacheService.setCacheServiceStopped(false);
-            }
         }
     }
 }
