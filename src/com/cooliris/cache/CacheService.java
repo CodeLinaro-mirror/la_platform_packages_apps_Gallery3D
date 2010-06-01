@@ -143,41 +143,20 @@ public final class CacheService extends IntentService {
     private static boolean QUEUE_DIRTY_ALL;
     private static boolean QUEUE_DIRTY_SENSE;
 
-    private static boolean mReqThumbnailRefreshStop = false;
-    private static boolean mThumbnailRefreshStopped = false;
+    private static boolean mCacheServiceStopped = false;
 
     public interface Observer {
         void onChange(long[] bucketIds);
     }
 
-    public synchronized static final void stopThumbnailRefresh()
+    public static final void setCacheServiceStopped(boolean value)
     {
-        mReqThumbnailRefreshStop = true;
+        mCacheServiceStopped = value;
     }
 
-    public synchronized static final void startThumbnailRefresh(final Context context)
+    public static final boolean isCacheServiceStopped()
     {
-        if (mReqThumbnailRefreshStop) {
-            mReqThumbnailRefreshStop = false;
-        }
-
-        /*
-         * Restart CacheService when mThumbnailRefreshStopped is set.
-         */
-        if(mThumbnailRefreshStopped) {
-            startCache(context, true);
-            mThumbnailRefreshStopped = false;
-        }
-    }
-
-    public synchronized static final boolean isThumbnailRefreshStopRequested()
-    {
-        if (mReqThumbnailRefreshStop) {
-            mReqThumbnailRefreshStop = false;
-            mThumbnailRefreshStopped = true;
-            return true;
-        }
-        return false;
+        return mCacheServiceStopped;
     }
 
     public static final String getCachePath(final String subFolderName) {
@@ -750,7 +729,7 @@ public final class CacheService extends IntentService {
         final long[] videoThumbnailIds = list.thumbids;
         final DiskCache videoThumbnailCache = LocalDataSource.sThumbnailCacheVideo;
         for (int i = 0; i < videoListSize; ++i) {
-            if (Thread.interrupted() || CacheService.isThumbnailRefreshStopRequested()) {
+            if (Thread.interrupted()) {
                 return;
             }
             final long id = videoIds[i];
