@@ -226,6 +226,7 @@ public class MovieViewControl implements MediaPlayer.OnErrorListener,
     public void onResume() {
         if (mPositionWhenPaused >= 0) {
             mVideoView.setVideoURI(mUri);
+            mProgressView.setVisibility(View.GONE);
             mVideoView.seekTo(mPositionWhenPaused);
             if (mWasPlayingWhenPaused) {
                 mVideoView.start();
