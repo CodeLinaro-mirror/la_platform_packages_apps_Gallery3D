@@ -110,7 +110,7 @@ public final class CacheService extends IntentService {
     public static final int THUMBNAIL_DATE_MODIFIED_INDEX = 1;
     public static final int THUMBNAIL_DATA_INDEX = 2;
     public static final int THUMBNAIL_ORIENTATION_INDEX = 3;
-    public static final String[] THUMBNAIL_PROJECTION = new String[] { Images.ImageColumns._ID, Images.ImageColumns.DATE_ADDED,
+    public static final String[] THUMBNAIL_PROJECTION = new String[] { Images.ImageColumns._ID, Images.ImageColumns.DATE_MODIFIED,
             Images.ImageColumns.DATA, Images.ImageColumns.ORIENTATION };
     public static final String[] THUMBNAIL_PROJECTION_VIDEOS = new String[] { Video.VideoColumns._ID, Video.VideoColumns.DATE_MODIFIED,
                                                                               Video.VideoColumns.DATA };
