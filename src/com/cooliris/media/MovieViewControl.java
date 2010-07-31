@@ -44,6 +44,7 @@ public class MovieViewControl implements MediaPlayer.OnErrorListener, MediaPlaye
 
     private static final int HALF_MINUTE = 30 * 1000;
     private static final int TWO_MINUTES = 4 * HALF_MINUTE;
+    private int mPositionWhenPaused = -1;
 
     // Copied from MediaPlaybackService in the Music Player app. Should be
     // public, but isn't.
@@ -211,12 +212,17 @@ public class MovieViewControl implements MediaPlayer.OnErrorListener, MediaPlaye
     public void onPause() {
         mHandler.removeCallbacksAndMessages(null);
         setBookmark(mVideoView.getCurrentPosition(), mVideoView.getDuration());
+        mPositionWhenPaused = mVideoView.getCurrentPosition();
 
         mVideoView.suspend();
     }
 
     public void onResume() {
-        mVideoView.resume();
+        if (mPositionWhenPaused >=0) {
+            mProgressView.setVisibility(View.GONE);
+            mVideoView.resume();
+            mPositionWhenPaused = -1;
+        }
     }
 
     public void onDestroy() {
