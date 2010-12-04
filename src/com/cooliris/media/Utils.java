@@ -46,6 +46,7 @@ import android.util.Log;
 
 import com.cooliris.app.App;
 import com.cooliris.app.Res;
+import android.util.Log;
 
 public class Utils {
     private static final int UNCONSTRAINED = -1;
@@ -57,6 +58,7 @@ public class Utils {
                 try {
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(item.mContentUri));
                     intent.setDataAndType(Uri.parse(item.mContentUri), item.mMimeType);
+                    Log.i("GALLERY3D-Utils", "VIDEOFILENAME - "+ item.mCaption);
                     context.startActivity(intent);
                 } catch (ActivityNotFoundException e) {
                     Toast.makeText(context, context.getResources().getString(Res.string.video_err), Toast.LENGTH_SHORT).show();
