@@ -410,6 +410,10 @@ public class LocalDataSource implements DataSource {
             // If the database operation failed for any reason.
             ;
         }
+
+        if (item == null)
+            return null;
+
         item.mId = id;
         return item;
     }
