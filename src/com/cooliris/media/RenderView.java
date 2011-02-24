@@ -255,6 +255,8 @@ public final class RenderView extends GLSurfaceView implements GLSurfaceView.Ren
                     texture.mNormalizedWidth = 1.0f;
                     texture.mNormalizedHeight = 1.0f;
                 }
+            } else {
+               texture.mState = Texture.STATE_ERROR;
             }
             texture.mBitmap = bitmap;
         } catch (Exception e) {
@@ -328,7 +330,7 @@ public final class RenderView extends GLSurfaceView implements GLSurfaceView.Ren
     }
 
     private void queueLoad(final Texture texture, boolean highPriority) {
-    	// Allow the texture to defer queuing.
+        // Allow the texture to defer queuing.
         if (!texture.shouldQueue()) {
             return;
         }
@@ -496,9 +498,14 @@ public final class RenderView extends GLSurfaceView implements GLSurfaceView.Ren
                 texture = outputQueue.pollFirst();
             }
             if (texture != null) {
-                // Extract the bitmap from the texture.
-                uploadTexture(texture, textureId);
-
+                if (texture.mState==Texture.STATE_ERROR) {
+                    Log.w(TAG, "Texture bitmap is null. Skipping upload");
+                    texture.mId = 0;
+                    texture.mBitmap = null;
+                } else {
+                    // Extract the bitmap from the texture.
+                    uploadTexture(texture, textureId);
+                }
                 // Decrement the loading count.
                 --mLoadingCount;
             } else {
