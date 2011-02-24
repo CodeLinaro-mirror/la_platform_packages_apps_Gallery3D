@@ -138,6 +138,8 @@ public final class MediaItemTexture extends Texture {
                         }
                         retVal = UriTexture.createFromUri(mContext, mItem.mContentUri, UriTexture.MAX_RESOLUTION,
                                 UriTexture.MAX_RESOLUTION, Utils.Crc64Long(item.mFilePath), null);
+                    } catch (OutOfMemoryError err) {
+                        Log.e(TAG, "Thumbnail creation fail, outofmemory");
                     } catch (IOException e) {
                         ;
                     } catch (URISyntaxException e) {
