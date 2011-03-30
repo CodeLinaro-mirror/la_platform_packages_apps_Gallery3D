@@ -367,6 +367,10 @@ public final class CacheService extends IntentService {
                 }
                 set.checkForDeletedItems();
                 dis.close();
+            } catch (OutOfMemoryError err) {
+                Log.e(TAG, "Out of Memory Error");
+                sAlbumCache.deleteAll();
+                putLocaleForAlbumCache(Locale.getDefault());
             } catch (IOException e) {
                 Log.e(TAG, "Error loading items for album " + set.mName);
                 sAlbumCache.deleteAll();
