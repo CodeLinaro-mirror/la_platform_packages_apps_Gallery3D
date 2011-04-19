@@ -72,6 +72,8 @@ public class App {
         
         // unregister
         mMap.remove(mContext);
+
+        mHandlerThread.quit();
 	}
 	
     public Context getContext() {
