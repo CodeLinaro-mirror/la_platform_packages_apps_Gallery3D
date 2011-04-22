@@ -657,9 +657,9 @@ public final class RenderView extends GLSurfaceView implements GLSurfaceView.Ren
             }
 
             // Clear the depth buffer.
-            gl.glClear(GL11.GL_DEPTH_BUFFER_BIT);
             gl.glEnable(GL11.GL_SCISSOR_TEST);
             gl.glScissor(0, 0, getWidth(), getHeight());
+            gl.glClear(GL11.GL_DEPTH_BUFFER_BIT);
 
             // Run the opaque pass.
             gl.glDisable(GL11.GL_BLEND);
