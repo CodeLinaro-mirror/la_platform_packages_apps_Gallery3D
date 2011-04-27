@@ -71,7 +71,8 @@ public class App {
         mReverseGeocoder.shutdown();
         
         // unregister
-        mMap.put(mContext, null);
+        mMap.remove(mContext);
+        mHandlerThread.quit();
 	}
 	
     public Context getContext() {
