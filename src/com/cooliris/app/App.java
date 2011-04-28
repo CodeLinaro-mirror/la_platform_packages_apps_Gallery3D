@@ -22,6 +22,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.util.DisplayMetrics;
 import android.widget.Toast;
+import android.os.Looper;
 
 import java.util.HashMap;
 import java.util.TimeZone;
@@ -43,7 +44,6 @@ public class App {
     public static float PIXEL_DENSITY = 0.0f;
     
 	private final Context mContext;
-    private final HandlerThread mHandlerThread = new HandlerThread("AppHandlerThread");
     private final Handler mHandler;	
     private ReverseGeocoder mReverseGeocoder = null;
     
@@ -61,10 +61,9 @@ public class App {
 			PIXEL_DENSITY = metrics.density;
 		}
 
-        mHandlerThread.start();
-        mHandler = new Handler(mHandlerThread.getLooper());		
-		
-	    mReverseGeocoder = new ReverseGeocoder(mContext);					
+        mHandler = new Handler(Looper.getMainLooper());
+
+	    mReverseGeocoder = new ReverseGeocoder(mContext);
 	}
 		
 	public void shutdown() {
@@ -72,8 +71,6 @@ public class App {
         
         // unregister
         mMap.remove(mContext);
-
-        mHandlerThread.quit();
 	}
 	
     public Context getContext() {
