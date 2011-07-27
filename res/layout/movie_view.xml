@@ -22,7 +22,46 @@
     <VideoView android:id="@+id/surface_view" 
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_centerInParent="true" />
+            android:layout_centerInParent="true" >
+    </VideoView>
+
+     <com.cooliris.media.VisualParamsPanel
+        android:id="@+id/visualparams_panel"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:padding="5px"
+     >
+        <TextView
+            android:id="@+id/currentvalue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|left"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+        />
+
+        <SeekBar android:max="500"
+            android:secondaryProgress="0"
+            android:id="@+id/seek"
+            android:layout_marginLeft="5px"
+            android:layout_marginRight="5px"
+            android:layout_width="400px"
+            android:layout_height="wrap_content"
+            android:progress="250"
+            android:layout_gravity="top|center"
+        >
+        </SeekBar>
+
+        <Button
+            android:id="@+id/button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="20dp"
+            android:layout_gravity="top|right"
+            android:text="@string/reset_option"
+        />
+     </com.cooliris.media.VisualParamsPanel>
 
     <LinearLayout android:id="@+id/progress_indicator"
             android:orientation="vertical"

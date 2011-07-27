@@ -1,0 +1,19 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/resetall"
+        android:title="Reset All"/>
+
+    <item android:id="@+id/brightness"
+        android:title="Brightness"/>
+
+    <item android:id="@+id/saturation"
+        android:title="Saturation"/>
+
+    <item android:id="@+id/hue"
+        android:title="Hue"/>
+
+    <item android:id="@+id/contrast"
+        android:title="Contrast"/>
+
+    <item android:id="@+id/sharpness"
+        android:title="Sharpness"/>
+</menu>
